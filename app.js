@@ -103,3 +103,21 @@ newsettimeout(1000).then( function(){
     console.log("3 sec log");
 })
 
+// 1. Takes a function as an argument
+function applyToEach(items, operation) {
+  return items.map(operation);
+}
+
+const double = (x) => x * 2;
+console.log(applyToEach([1, 2, 3, 4], double)); // [2, 4, 6, 8]
+
+// 2. Returns a new function
+function createMultiplier(factor) {
+  return (number) => number * factor;
+}
+
+const triple = createMultiplier(3);
+console.log(triple(5)); // 15
+
+
+sdvdzfxfcv
