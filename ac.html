@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Higher-Order Functions Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 20px; max-width: 500px; }
+    button { padding: 8px 14px; margin: 5px 5px 15px 0; cursor: pointer; }
+    .box { background: #f4f4f9; padding: 12px; border-radius: 6px; font-family: monospace; }
+  </style>
+</head>
+<body>
+
+  <h2>Higher-Order Functions</h2>
+  <p>Starting Numbers: <strong>[1, 2, 3, 4, 5]</strong></p>
+
+  <!-- Buttons trigger higher-order function operations -->
+  <button onclick="runTransform(double)">Double Numbers</button>
+  <button onclick="runTransform(square)">Square Numbers</button>
+  <button onclick="runTransform(createMultiplier(10))">Multiply by 10</button>
+
+  <div class="box" id="output">Click a button to see the result...</div>
+
+  <script>
+    const numbers =;
+
+    // 1. Higher-Order Function: Takes a function as an argument
+    function applyToEach(items, operation) {
+      return items.map(operation);
+    }
+
+    // 2. Higher-Order Function: Returns a new function
+    function createMultiplier(factor) {
+      return (num) => num * factor;
+    }
+
+    // Standard callback functions
+    const double = (x) => x * 2;
+    const square = (x) => x * x;
+
+    // Updates the HTML page with the result
+    function runTransform(fn) {
+      const result = applyToEach(numbers, fn);
+      document.getElementById('output').textContent = `Result: [${result.join(', ')}]`;
+    }
+  </script>
+
+</body>
+</html>
